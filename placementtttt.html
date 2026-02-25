@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyadharshini · ECE Portfolio · Robot Building Tour</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f5 0%, #d9e0e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* main building card */
+        .building {
+            width: 1100px;
+            max-width: 100%;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+            padding: 28px 30px 30px 30px;
+            border: 2px solid rgba(255,255,255,0.7);
+        }
+
+        /* header like corporate lobby */
+        .lobby-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 0 12px;
+        }
+
+        .name-title h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0b2b44;
+            letter-spacing: -0.5px;
+        }
+
+        .name-title .badge {
+            background: #1e4c6b;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 6px;
+            box-shadow: 0 4px 8px rgba(0,40,70,0.3);
+        }
+
+        .robot-indicator {
+            background: #233b4f;
+            padding: 12px 24px;
+            border-radius: 60px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            box-shadow: inset 0 -2px 0 #56b4e9;
+        }
+
+        .robot-indicator i {
+            font-size: 1.8rem;
+            color: #ffde7a;
+            filter: drop-shadow(0 2px 4px black);
+        }
+
+        /* floor plan = room grid */
+        .floor-plan {
+            background: #a3b6cc30;
+            border-radius: 38px;
+            padding: 24px 20px;
+            border: 2px dashed #3a6d8c;
+            margin-bottom: 30px;
+        }
+
+        .section-titles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 24px;
+            margin-bottom: 40px;
+        }
+
+        .section-titles span {
+            background: white;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #103b53;
+            box-shadow: 0 6px 0 #819eb3;
+            border: 1px solid #305f7a;
+            font-size: 1.1rem;
+        }
+
+        /* rooms corridor */
+        .rooms-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .room {
+            flex: 1 1 160px;
+            min-width: 165px;
+            background: #ced9e3;
+            border-radius: 28px 28px 18px 18px;
+            padding: 18px 12px 18px 12px;
+            box-shadow: 0 12px 0 #506e84, 0 5px 15px rgba(0,0,0,0.4);
+            border: 2px solid #f4f9ff;
+            transition: all 0.2s;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .room.active-room {
+            opacity: 1;
+            transform: scale(1.02);
+            box-shadow: 0 0 0 4px #ffc107, 0 12px 0 #3b5f7a;
+            background: #e5edf5;
+        }
+
+        .room .room-icon {
+            font-size: 2.2rem;
+            color: #1c445e;
+        }
+
+        .room h3 {
+            font-size: 1rem;
+            margin: 8px 0 5px;
+            font-weight: 700;
+            color: #011c2b;
+            background: #ffffffb0;
+            padding: 3px 5px;
+            border-radius: 30px;
+        }
+
+        /* display panel (shows content after robot enters) */
+        .content-panel {
+            background: #1b2f3f;
+            border-radius: 24px;
+            padding: 28px 30px;
+            margin-top: 25px;
+            border: 3px solid #8aaec2;
+            box-shadow: inset 0 0 0 2px #d9e5f0, 0 12px 18px -8px black;
+            color: white;
+            min-height: 180px;
+        }
+
+        .content-panel h2 {
+            font-weight: 400;
+            font-size: 1.3rem;
+            color: #bcd9f0;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+            border-left: 6px solid #ffb74d;
+            padding-left: 15px;
+        }
+
+        .content-body {
+            font-size: 1.2rem;
+            color: #f0f7fc;
+            line-height: 1.5;
+        }
+
+        .content-body ul {
+            list-style-type: none;
+        }
+
+        .content-body li {
+            margin-bottom: 6px;
+        }
+
+        .content-body i {
+            color: #ffdc9f;
+            width: 24px;
+        }
+
+        /* closing statement */
+        .closing-message {
+            background: #2f5c77;
+            text-align: center;
+            padding: 12px 18px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            margin: 20px 0 0;
+            border: 2px solid #f9c270;
+        }
+
+        /* chat bubble */
+        .chat-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 360px;
+            max-width: calc(100% - 50px);
+            z-index: 999;
+            transition: transform 0.2s;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 28px 28px 18px 18px;
+            box-shadow: 0 20px 35px -5px #00000070;
+            border: 2px solid #32586f;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s ease;
+        }
+
+        .chat-header {
+            background: #1b4b64;
+            color: white;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .chat-header span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            background: #eef3f7;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-bubble {
+            background: #d0e2f0;
+            border-radius: 18px 18px 6px 18px;
+            padding: 10px 14px;
+            max-width: 85%;
+            align-self: flex-end;
+            color: #012033;
+            font-size: 0.95rem;
+            border: 1px solid #9fb9ce;
+        }
+
+        .chat-bubble.bot {
+            background: #1e4f6e;
+            color: white;
+            align-self: flex-start;
+            border-radius: 18px 18px 18px 6px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 2px solid #bbcbd8;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .chat-input-area button {
+            background: #1b4b64;
+            border: none;
+            color: white;
+            padding: 0 18px;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .chat-icon-closed {
+            background: #1b4b64;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.3rem;
+            box-shadow: 0 8px 15px #00000060;
+            cursor: pointer;
+            margin-left: auto;
+            border: 3px solid #ffbf5e;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer-note {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #2f4b60;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="building">
+    <!-- pre‑entry display titles (always visible) -->
+    <div class="lobby-header">
+        <div class="name-title">
+            <h1>Priyadharshini <span style="font-size: 1rem; font-weight:400;">· ECE</span></h1>
+            <div class="badge"><i class="fas fa-graduation-cap"></i> Final year · campus placement drive</div>
+        </div>
+        <div class="robot-indicator">
+            <i class="fas fa-robot"></i>
+            <span>Auto-navigation <span id="roomStatus">entering Aptitude...</span></span>
+        </div>
+    </div>
+
+    <!-- section titles (always visible) -->
+    <div class="section-titles" id="sectionTitles">
+        <span>About</span>
+        <span>Projects</span>
+        <span>Skills</span>
+        <span>Achievements</span>
+        <span>Personal Details</span>
+    </div>
+
+    <!-- rooms corridor -->
+    <div class="floor-plan">
+        <div class="rooms-row" id="roomsContainer">
+            <!-- dynamically will be filled, but we also hardcode for clarity (js will sync) -->
+        </div>
+    </div>
+
+    <!-- dynamic content panel shows current room info after robot enters -->
+    <div class="content-panel" id="contentPanel">
+        <h2 id="roomTitleDisplay">Aptitude Round - About</h2>
+        <div class="content-body" id="roomContent">
+            <!-- filled by js -->
+        </div>
+    </div>
+
+    <!-- closing statement (hidden until all rooms visited) -->
+    <div id="closingMessageContainer" style="display: none;" class="closing-message">
+        <i class="fas fa-star"></i> Thank you for your time and consideration. <i class="fas fa-star"></i>
+    </div>
+    <div class="footer-note"><i class="fas fa-map-signs"></i> sequential room transition · robot enters every 15s</div>
+</div>
+
+<!-- chat interface (position bottom-right, default closed) -->
+<div class="chat-wrapper" id="chatWrapper">
+    <!-- closed state icon -->
+    <div id="chatIconClosed" class="chat-icon-closed">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <!-- chat container (hidden by default) -->
+    <div id="chatContainer" class="chat-container hidden">
+        <div class="chat-header">
+            <span><i class="fas fa-user-tie"></i> Priya's assistant</span>
+            <button class="close-chat" id="closeChatBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble bot">Hello! I can answer about About, Projects, Skills, Achievements, Personal Details.</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ask about portfolio...">
+            <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- data from json (fully adapted) -----
+        const portfolioData = {
+            robotProfile: {
+                name: "Priyadharshini",
+                designation: "Final Year Undergraduate Student",
+                department: "ECE",
+                event: "Campus Placement Drive",
+                autoNavigation: true,
+                navigationIntervalSeconds: 15,
+                navigationSequence: "sequential_room_transition"
+            },
+            rooms: [
+                {
+                    room_title: "Aptitude Round - About",
+                    content: {
+                        profile_summary: "My name is Priyadharshini. I am currently pursuing my Undergraduate degree at Government College of Engineering, Salem. I aspire to build a successful career in the IT sector and I am actively learning and exploring Artificial Intelligence."
+                    }
+                },
+                {
+                    room_title: "Technical Round - Projects",
+                    content: {
+                        ongoing_project: "Wireless Jam Reduction System using ESP32.",
+                        completed_project: "Conveyor Belt Jamming Detection System using sensor technology."
+                    }
+                },
+                {
+                    room_title: "Group Discussion - Skills",
+                    content: {
+                        technical_skills: ["Python (Basic)","C Programming","C++","Problem Solving","Error Handling"]
+                    }
+                },
+                {
+                    room_title: "HR Round - Achievements",
+                    content: {
+                        professional_exposure: [
+                            "Presented PPT at GCT Coimbatore",
+                            "Attended Workshop on Enable Energy System at KIOT Salem",
+                            "Attended Workshop on Embedded Assistant with IoT at GCE Salem"
+                        ]
+                    }
+                },
+                {
+                    room_title: "Final Offer - Personal Details",
+                    content: {
+                        email: "priyadharshiniumasankar008@gmail.com",
+                        linkedin: "https://www.linkedin.com/in/priyadharshini-u-3184a4373"
+                    }
+                }
+            ],
+            closingStatement: {
+                message: "Thank you for your time and consideration."
+            }
+        };
+
+        // ----- state -----
+        let currentRoomIndex = 0;               // 0-based
+        let intervalId = null;
+        const totalRooms = portfolioData.rooms.length;
+        let roomsCompleted = 0;                 // for closing statement (all rooms visited once)
+        const visitedTracker = new Array(totalRooms).fill(false);
+
+        // DOM elements
+        const roomsContainer = document.getElementById('roomsContainer');
+        const roomTitleDisplay = document.getElementById('roomTitleDisplay');
+        const roomContentDiv = document.getElementById('roomContent');
+        const closingDiv = document.getElementById('closingMessageContainer');
+        const roomStatusSpan = document.getElementById('roomStatus');
+
+        // Helper: render room tiles (static + active highlight)
+        function renderRooms() {
+            let htmlStr = '';
+            portfolioData.rooms.forEach((room, idx) => {
+                let icon = 'fa-door-open';
+                if (idx === 0) icon = 'fa-user';
+                else if (idx === 1) icon = 'fa-microchip';
+                else if (idx === 2) icon = 'fa-code';
+                else if (idx === 3) icon = 'fa-trophy';
+                else if (idx === 4) icon = 'fa-id-card';
+                const activeClass = (idx === currentRoomIndex) ? 'active-room' : '';
+                htmlStr += `
+                    <div class="room ${activeClass}" data-index="${idx}">
+                        <div class="room-icon"><i class="fas ${icon}"></i></div>
+                        <h3>${room.room_title}</h3>
+                        <i class="fas fa-robot" style="color:#283b4c; opacity:0.8;"></i>
+                    </div>
+                `;
+            });
+            roomsContainer.innerHTML = htmlStr;
+        }
+
+        // Display content based on current room index (only after robot enters)
+        function displayRoomContent(index) {
+            const room = portfolioData.rooms[index];
+            roomTitleDisplay.innerText = room.room_title;
+            let contentHtml = '';
+
+            // extract content
+            if (index === 0) {
+                contentHtml = `<i class="fas fa-quote-right" style="opacity:0.7;"></i> ${room.content.profile_summary}`;
+            } else if (index === 1) {
+                contentHtml = `<i class="fas fa-rocket"></i> <strong>Ongoing:</strong> ${room.content.ongoing_project}<br>
+                               <i class="fas fa-check-circle" style="margin-top:8px;"></i> <strong>Completed:</strong> ${room.content.completed_project}`;
+            } else if (index === 2) {
+                const skills = room.content.technical_skills;
+                let list = '';
+                skills.forEach(s => list += `<li><i class="fas fa-caret-right"></i> ${s}</li>`);
+                contentHtml = `<ul>${list}</ul>`;
+            } else if (index === 3) {
+                const exposure = room.content.professional_exposure;
+                let list = '';
+                exposure.forEach(e => list += `<li><i class="fas fa-certificate"></i> ${e}</li>`);
+                contentHtml = `<ul>${list}</ul>`;
+            } else if (index === 4) {
+                contentHtml = `<i class="fas fa-envelope"></i> Email: <a href="mailto:${room.content.email}" style="color:#ffd966;">${room.content.email}</a><br>
+                               <i class="fab fa-linkedin" style="margin-top:10px;"></i> LinkedIn: <a href="${room.content.linkedin}" target="_blank" style="color:#ffd966;">${room.content.linkedin}</a>`;
+            }
+
+            roomContentDiv.innerHTML = contentHtml;
+
+            // mark visited
+            if (!visitedTracker[index]) {
+                visitedTracker[index] = true;
+                roomsCompleted++;
+            }
+
+            // check if all rooms visited (trigger closing statement)
+            if (roomsCompleted === totalRooms) {
+                closingDiv.style.display = 'block';
+            } else {
+                closingDiv.style.display = 'none';
+            }
+
+            // update robot indicator text
+            const roundNames = ['Aptitude', 'Technical', 'GD', 'HR', 'Final'];
+            roomStatusSpan.innerText = `in ${roundNames[index]} round...`;
+        }
+
+        // Move to next room sequentially (wrap around, but we keep sequential)
+        function nextRoom() {
+            // set current index to next (cyclic)
+            currentRoomIndex = (currentRoomIndex + 1) % totalRooms;
+            // update UI
+            renderRooms();
+            displayRoomContent(currentRoomIndex);
+        }
+
+        // Start auto navigation
+        function startAutoNavigation() {
+            if (intervalId) clearInterval(intervalId);
+            intervalId = setInterval(() => {
+                nextRoom();
+            }, portfolioData.robotProfile.navigationIntervalSeconds * 1000);
+        }
+
+        // initialize rooms, first room visible
+        function initPortfolio() {
+            renderRooms();
+            // display first room (index 0) content immediately (robot already entered)
+            displayRoomContent(0);
+            // start navigation if enabled
+            if (portfolioData.robotProfile.autoNavigation) {
+                startAutoNavigation();
+            }
+        }
+
+        // Chat implementation
+        const chatWrapper = document.getElementById('chatWrapper');
+        const chatIconClosed = document.getElementById('chatIconClosed');
+        const chatContainer = document.getElementById('chatContainer');
+        const closeChatBtn = document.getElementById('closeChatBtn');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // open chat
+        chatIconClosed.addEventListener('click', () => {
+            chatIconClosed.classList.add('hidden');
+            chatContainer.classList.remove('hidden');
+        });
+
+        // close chat
+        closeChatBtn.addEventListener('click', () => {
+            chatContainer.classList.add('hidden');
+            chatIconClosed.classList.remove('hidden');
+        });
+
+        // filter allowed topics
+        const allowedTopics = ['about', 'projects', 'skills', 'achievements', 'personal details', 'email', 'linkedin'];
+
+        function addUserMessage(text) {
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+            bubble.innerText = text;
+            chatMessages.appendChild(bubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addBotMessage(text) {
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble bot';
+            bubble.innerText = text;
+            chatMessages.appendChild(bubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function processChat(msg) {
+            const lower = msg.toLowerCase();
+            let reply = '';
+
+            if (allowedTopics.some(topic => lower.includes(topic))) {
+                // provide short info from current room? but better use generic or specific from any room (we can combine)
+                if (lower.includes('about')) {
+                    reply = portfolioData.rooms[0].content.profile_summary;
+                } else if (lower.includes('project')) {
+                    reply = `Ongoing: ${portfolioData.rooms[1].content.ongoing_project} Completed: ${portfolioData.rooms[1].content.completed_project}`;
+                } else if (lower.includes('skill')) {
+                    reply = 'Skills: ' + portfolioData.rooms[2].content.technical_skills.join(', ');
+                } else if (lower.includes('achievement') || lower.includes('exposure')) {
+                    reply = portfolioData.rooms[3].content.professional_exposure.join('; ');
+                } else if (lower.includes('personal') || lower.includes('email') || lower.includes('linkedin')) {
+                    reply = `Email: ${portfolioData.rooms[4].content.email} | LinkedIn: ${portfolioData.rooms[4].content.linkedin}`;
+                } else {
+                    reply = "I can provide info from Priyadharshini's portfolio (About, Projects, Skills, Achievements, Personal Details).";
+                }
+            } else {
+                reply = "I am designed to provide information only related to Priyadharshini's professional portfolio.";
+            }
+            addBotMessage(reply);
+        }
+
+        sendChatBtn.addEventListener('click', () => {
+            const txt = chatInput.value.trim();
+            if (txt === '') return;
+            addUserMessage(txt);
+            processChat(txt);
+            chatInput.value = '';
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChatBtn.click();
+            }
+        });
+
+        // prevent closing statement from showing before all visited
+        // start
+        initPortfolio();
+
+        // small fallback: if user manually clicks room? we maintain but keep auto navigation; we can add click handler but ignore to avoid confusion (optional). but we can allow manual click only if wanted: but requirement says auto-navigation sequential; we keep that way, but still we add click deactivation (won't break). We'll add click to jump (optional, but may disturb sequence). We disable click effect by not adding. or we can ignore. pure auto. I'll keep room click just for fun but does not stop interval.
+        document.querySelectorAll('.room').forEach(room => {
+            room.addEventListener('click', (e) => {
+                // optional, but we do nothing to keep auto sequence, but user may confuse. we skip.
+            });
+        });
+
+        // also listen to dynamically added rooms
+        roomsContainer.addEventListener('click', (e) => {
+            const roomDiv = e.target.closest('.room');
+            if (!roomDiv) return;
+            const idx = roomDiv.getAttribute('data-index');
+            if (idx !== null) {
+                // manual override: change current room, update but keep auto alive
+                currentRoomIndex = parseInt(idx);
+                renderRooms();
+                displayRoomContent(currentRoomIndex);
+            }
+        });
+
+    })();
+</script>
+<!-- small extra style for links inside panel -->
+<style>
+    .content-body a { color: #ffd966; text-decoration: underline dotted; }
+    .content-body a:hover { color: #ffb703; }
+    #closingMessageContainer { transition: 0.3s; }
+</style>
+</body>
+</html>
